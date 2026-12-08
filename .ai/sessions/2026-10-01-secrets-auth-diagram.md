@@ -50,4 +50,4 @@ demo content) — see `decisions-in-progress.md`.
 
 - Resolve the deployment-chain decisions still open from the prior session.
 - Consider whether `AGT-006`'s live-demo-content work should also register additional real users
-  now that multi-tenancy exists, or keep one shared demo account for the interview walkthrough.
+  now that multi-tenancy exists, or keep one shared demo account for demo walkthroughs.

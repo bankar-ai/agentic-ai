@@ -5,8 +5,8 @@ Tickets Touched: AGT-001
 
 ## Decisions
 
-- This repo's purpose is interview preparation: demonstrate agentic AI fundamentals thoroughly
-  enough to support technical interview discussion, not solve a specific novel business problem
+- This repo's purpose: demonstrate agentic AI fundamentals thoroughly enough to discuss them in
+  technical depth, not solve a specific novel business problem
   (decided in a conversation held in the sibling `enterprise-rag-platform` repo, carried over
   rather than re-derived).
 - Repo location: `D:\github-projects\agentic-ai`, sibling to `enterprise-rag-platform`, following
@@ -34,8 +34,8 @@ None.
 
 Open a design/brainstorming session in this repo to resolve the open questions already captured in
 `.ai/memory/decisions-in-progress.md`:
-- Target role/interview type (AI/ML engineer vs. general SWE vs. LLM research) — changes depth vs.
-  breadth.
+- Which skills to emphasise (AI/ML engineering, general software engineering or LLM research) —
+  changes depth vs. breadth.
 - Framework (LangGraph/CrewAI/AutoGen) vs. from-scratch agent loop implementation, or both at
   different depths.
 - A concrete first use case/application to build against.
