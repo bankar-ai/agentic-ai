@@ -67,8 +67,9 @@ Web UI (Vercel)
 - One project, separate services: documents, agent, MCP. **[proposed]** The agent reaches document
   content only through MCP, never the database. Plain screens (lists, uploads, history) may call
   service APIs directly.
-- New combined repository with both histories; old repositories and live services stay until the
-  new one works. **[proposed]**
+- New combined repository starting from a fresh history: current files only, with links to the
+  two old repositories, which keep the history. Old repositories and live services stay until the
+  new one works. **[proposed, decided 2026-12-08 at the owner's request]**
 
 ```
 agentic-rag/  services/{documents,agent,mcp,parsing}  web/  evals/  deploy/  docs/  .ai/
@@ -275,7 +276,7 @@ Total: roughly 11-15 weekends.
 | AGT-071 | New web UI |
 | AGT-072 | Eval suite and mode comparison |
 | AGT-075 | Metrics, dashboards, alerts, run records |
-| AGT-078 | Combine repositories with history; secret scan |
+| AGT-078 | Create the combined repository from current files; secret scan |
 | AGT-079 | CI tests, manually triggered deploy with rollback, test environment |
 
 Later releases: ERP-134 vision descriptions, ERP-135 image embeddings, ERP-126 load test for 20
