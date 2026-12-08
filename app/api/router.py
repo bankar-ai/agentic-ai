@@ -9,7 +9,7 @@ import sys
 import time
 from collections.abc import AsyncIterator
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Header, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from langgraph.graph.state import CompiledStateGraph
 
@@ -23,7 +23,6 @@ from app.core.openrouter_budget import maybe_record_openrouter_budget
 from app.core.query_cache import (
     HistoryEntry,
     QueryCache,
-    decode_user_id,
     get_query_cache,
 )
 from app.core.query_metrics import (
@@ -47,6 +46,7 @@ from app.rag_client.retrieval import (
     RagPlatformRetrievalError,
 )
 from app.rag_client.shared_client import get_shared_rag_platform_client
+from app.rag_client.verify import verified_user_id
 
 _BEARER_PREFIX = "Bearer "
 
@@ -101,6 +101,23 @@ def get_graph(user_session: UserSession, session_store: SessionStore | None = No
     retrieval_client = RagPlatformRetrievalClient(settings.rag_platform_base_url, auth, http_client)
     tracer = get_tracer(settings)
     return build_graph(model, retrieval_client, MCP_SERVER_COMMAND, settings.max_verification_retries, tracer)
+
+
+async def _require_user_id(user_session: UserSession) -> str:
+    """Who the platform says this caller is (AGT-060), or the matching HTTP error."""
+    session_store = await get_session_store(get_settings().database_url)
+    http_client = get_shared_rag_platform_client()
+    auth = StaticTokenAuth(user_session.access_token, user_session.csrf_token, session_store, http_client)
+    try:
+        return await verified_user_id(auth, http_client)
+    except RagPlatformAuthError:
+        raise HTTPException(
+            status_code=401,
+            detail="Your enterprise-rag-platform session has expired. Please log in again.",
+        ) from None
+    except RagPlatformRetrievalError:
+        logger.exception("Could not verify the caller's session")
+        raise HTTPException(status_code=502, detail="enterprise-rag-platform is unavailable.") from None
 
 
 def _format_sse(event: str, data: dict) -> str:
@@ -268,13 +285,13 @@ async def health() -> dict[str, str]:
 async def history(
     authorization: str | None = Header(default=None),
     x_rag_csrf_token: str | None = Header(default=None),
-    limit: int = 5,
+    limit: int = Query(5, ge=1, le=50),
 ) -> list[HistoryEntry]:
     """The caller's own most recent queries, newest first (AGT-044 part 2) -- server-side, so two
     devices (or a second tab) logged into the same account see the same recent history, not just
     whatever each browser's own `localStorage` happens to hold. Empty list (not an error) when
-    `DATABASE_URL` isn't configured or the caller has no `sub` claim to look up -- the frontend's
-    `localStorage` list is the fallback, not something this endpoint needs to guarantee.
+    `DATABASE_URL` isn't configured -- the frontend's `localStorage` list is the fallback, not
+    something this endpoint needs to guarantee.
     """
     user_session = extract_user_session(authorization, x_rag_csrf_token)
     if user_session is None:
@@ -282,12 +299,9 @@ async def history(
             status_code=401,
             detail="Log in with your enterprise-rag-platform account (Authorization + X-RAG-CSRF-Token headers) to use this service.",
         )
-    settings = get_settings()
-    cache = await get_query_cache(settings.database_url)
+    user_id = await _require_user_id(user_session)
+    cache = await get_query_cache(get_settings().database_url)
     if cache is None:
-        return []
-    user_id = decode_user_id(user_session.access_token)
-    if user_id is None:
         return []
     return await cache.list_recent(user_id, limit=limit)
 
@@ -354,18 +368,17 @@ async def query_direct(
         return DirectQueryResult(text=None, source_filename=None, duration_seconds=0.0)
 
     settings = get_settings()
-    user_id = decode_user_id(user_session.access_token)
+    user_id = await _require_user_id(user_session)
 
     # AGT-058: checked before the cache lookup or the retrieval call.
-    if user_id is not None:
-        rate_limiter = await get_rate_limiter(settings.database_url)
-        if rate_limiter is not None and not await rate_limiter.check_and_record(user_id):
-            raise HTTPException(status_code=429, detail="Too many requests -- please slow down and try again shortly.")
+    rate_limiter = await get_rate_limiter(settings.database_url)
+    if rate_limiter is not None and not await rate_limiter.check_and_record(user_id):
+        raise HTTPException(status_code=429, detail="Too many requests -- please slow down and try again shortly.")
 
     cache = await get_query_cache(settings.database_url)
 
     # AGT-041: a cache hit skips the retrieval call entirely.
-    if cache is not None and user_id is not None:
+    if cache is not None:
         cached = await cache.lookup(user_id, "direct", request.query)
         if cached is not None:
             record_query_outcome("refused" if cached.refused else "completed")
@@ -416,7 +429,7 @@ async def query_direct(
     outcome = "completed" if result.text is not None else "refused"
     record_query_outcome(outcome)
     record_query_duration(outcome, "direct", duration_seconds)
-    if cache is not None and user_id is not None:
+    if cache is not None:
         await _record_history_safely(
             cache,
             user_id=user_id,
@@ -457,14 +470,13 @@ async def query(
             detail="Log in with your enterprise-rag-platform account (Authorization + X-RAG-CSRF-Token headers) to use this service.",
         )
     settings = get_settings()
-    user_id = decode_user_id(user_session.access_token)
+    user_id = await _require_user_id(user_session)
 
     # AGT-058: checked before the OpenRouter budget check, graph construction, or anything else
     # that costs real time/money -- an over-limit user is rejected immediately.
-    if user_id is not None:
-        rate_limiter = await get_rate_limiter(settings.database_url)
-        if rate_limiter is not None and not await rate_limiter.check_and_record(user_id):
-            raise HTTPException(status_code=429, detail="Too many requests -- please slow down and try again shortly.")
+    rate_limiter = await get_rate_limiter(settings.database_url)
+    if rate_limiter is not None and not await rate_limiter.check_and_record(user_id):
+        raise HTTPException(status_code=429, detail="Too many requests -- please slow down and try again shortly.")
 
     # AGT-031: awaited inline, not backgrounded -- Cloud Run only guarantees CPU while a request is
     # actively being handled (the default `cpu-throttling` setting this service runs under); a

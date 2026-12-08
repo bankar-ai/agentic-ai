@@ -1,15 +1,25 @@
 import sys
 from unittest.mock import AsyncMock, MagicMock, patch
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.agents.research import KnowledgeBaseUnavailable
 from app.agents.schemas import UserSession
 from app.api.router import MCP_SERVER_COMMAND, extract_user_session
 from app.main import app
+from app.rag_client.auth import RagPlatformAuthError
 from app.rag_client.retrieval import RagPlatformRetrievalError
 
 _AUTH_HEADERS = {"Authorization": "Bearer user-token-123", "X-RAG-CSRF-Token": "user-csrf-456"}
+
+
+@pytest.fixture(autouse=True)
+def platform_check():
+    """Stands in for the platform confirming who the caller is. Deliberately a different value
+    from anything inside the test tokens, so a test can tell which of the two was used."""
+    with patch("app.api.router.verified_user_id", AsyncMock(return_value="verified-user")) as check:
+        yield check
 
 
 async def _astream(chunks: list[dict]):
@@ -476,17 +486,6 @@ def test_history_endpoint_returns_the_callers_recent_entries():
     assert body[0]["mode"] == "agentic"
 
 
-def test_history_endpoint_returns_empty_list_when_token_has_no_sub_claim():
-    with patch("app.api.router.get_query_cache", AsyncMock(return_value=_FakeCache())):
-        client = TestClient(app)
-        # _AUTH_HEADERS' bearer token ("user-token-123") isn't a JWT, so decode_user_id returns
-        # None -- confirms this degrades gracefully instead of raising.
-        response = client.get("/history", headers=_AUTH_HEADERS)
-
-    assert response.status_code == 200
-    assert response.json() == []
-
-
 # AGT-052: an expired/rejected session (RagPlatformAuthError) must surface as 401 with a
 # "log in again" message, distinct from a genuine outage (RagPlatformRetrievalError/
 # RagPlatformDocumentsError -> 502) -- previously both were caught in the same except clause and
@@ -658,7 +657,7 @@ def test_query_direct_endpoint_returns_429_when_rate_limited():
         )
 
     assert response.status_code == 429
-    assert fake_limiter.calls == ["user-abc"]
+    assert fake_limiter.calls == ["verified-user"]
 
 
 def test_query_direct_endpoint_proceeds_when_under_the_rate_limit():
@@ -696,4 +695,64 @@ def test_query_endpoint_returns_429_when_rate_limited():
         )
 
     assert response.status_code == 429
-    assert fake_limiter.calls == ["user-abc"]
+    assert fake_limiter.calls == ["verified-user"]
+
+
+# AGT-060: stored data is served only after the platform has confirmed the caller.
+
+_PROTECTED = [
+    ("GET", "/history", None),
+    ("POST", "/query", {"query": "What is X?"}),
+    ("POST", "/query/direct", {"query": "What is X?"}),
+]
+
+
+def _call(method: str, path: str, body: dict | None):
+    return TestClient(app).request(method, path, json=body, headers=_CACHE_AUTH_HEADERS)
+
+
+@pytest.mark.parametrize(("method", "path", "body"), _PROTECTED)
+def test_rejected_session_gets_401_and_no_stored_data(platform_check, method, path, body):
+    platform_check.side_effect = RagPlatformAuthError("rejected")
+    cache = AsyncMock()
+
+    with (
+        patch("app.api.router.get_query_cache", AsyncMock(return_value=cache)),
+        patch("app.api.router.get_graph") as get_graph,
+    ):
+        response = _call(method, path, body)
+
+    assert response.status_code == 401
+    assert cache.mock_calls == []
+    get_graph.assert_not_called()
+
+
+@pytest.mark.parametrize(("method", "path", "body"), _PROTECTED)
+def test_platform_outage_during_verification_gets_502_and_no_stored_data(platform_check, method, path, body):
+    platform_check.side_effect = RagPlatformRetrievalError("unreachable: internal-host:8000")
+    cache = AsyncMock()
+
+    with patch("app.api.router.get_query_cache", AsyncMock(return_value=cache)):
+        response = _call(method, path, body)
+
+    assert response.status_code == 502
+    assert "internal-host" not in response.text
+    assert cache.mock_calls == []
+
+
+def test_history_uses_the_verified_id_not_the_one_inside_the_token():
+    cache = AsyncMock()
+    cache.list_recent.return_value = []
+
+    with patch("app.api.router.get_query_cache", AsyncMock(return_value=cache)):
+        response = _call("GET", "/history", None)
+
+    assert response.status_code == 200
+    cache.list_recent.assert_awaited_once_with("verified-user", limit=5)
+
+
+@pytest.mark.parametrize("limit", [0, -1, 51, 1000])
+def test_history_limit_is_bounded(limit):
+    response = TestClient(app).get(f"/history?limit={limit}", headers=_AUTH_HEADERS)
+
+    assert response.status_code == 422
