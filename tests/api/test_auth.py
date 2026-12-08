@@ -5,6 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core.config import get_settings
+from app.core.session_store import session_key
 from app.main import app
 
 _RealAsyncClient = httpx.AsyncClient
@@ -125,7 +126,7 @@ async def test_login_endpoint_stores_the_refresh_token_when_database_configured(
         response = client.post("/auth/login", json={"email": "user@example.com", "password": "correct-password"})
 
     assert response.status_code == 200
-    assert fake_store.saved == [("user-1", "a-real-refresh-token")]
+    assert fake_store.saved == [(session_key(access_token), "a-real-refresh-token")]
 
 
 @pytest.mark.asyncio
