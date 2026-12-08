@@ -5,6 +5,14 @@ History belongs in `.ai/sessions/`, not here.
 
 ## What Exists
 
+- **Identity is verified with the platform** (AGT-060, live 2026-12-08, revision
+  `agentic-ai-00043-9nk`): `app/rag_client/verify.py`; silent renewal is keyed on a hash of the
+  issued access token. Older text below about keying by the token's `sub` is superseded.
+  In PR #2; `main` is behind what is deployed until that is merged and promoted.
+- **Unified Agentic RAG: designed, not built** (2026-12-08). Approved design:
+  `docs/superpowers/specs/2026-12-08-unified-agentic-rag-design.md`. Plain-RAG baseline:
+  `evals/fund_test/RESULTS.md`. Open items are in `decisions-in-progress.md`. Everything below
+  describes the system as built today.
 - **Repo scaffolding** (2026-09-28): the `.ai/` operating system (tickets/adr/sessions/memory/templates,
   mirroring `enterprise-rag-platform`'s structure), `CLAUDE.md`, and a `docs/architecture.md` skeleton.
 - **Design spec** (2026-09-28): `docs/superpowers/specs/2026-09-28-agentic-rag-orchestration-design.md`.
