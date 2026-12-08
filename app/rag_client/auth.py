@@ -120,7 +120,8 @@ class StaticTokenAuth:
     project's `Authorization`/`X-RAG-CSRF-Token` headers) instead of logging in as a service
     account. Has no password of its own, so a *silent* refresh is only possible when a refresh
     token was captured at the login that issued this exact access token, and `session_store`/
-    `http_client` are handed in here (AGT-051, AGT-060) -- without those, an expired session still means the end user must log in again,
+    `http_client` are handed in here (AGT-051, AGT-060) -- without those, an expired session still
+    means the end user must log in again,
     same as before AGT-051.
     """
 
