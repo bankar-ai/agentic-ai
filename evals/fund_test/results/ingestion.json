@@ -1,0 +1,22 @@
+{
+  "zephyr-alpha-bluechip-factsheet.pdf": {
+    "status": "done",
+    "seconds": 182,
+    "error": null
+  },
+  "zephyr-beta-flexicap-addendum-3.pdf": {
+    "status": "done",
+    "seconds": 16,
+    "error": null
+  },
+  "zephyr-beta-flexicap-factsheet.pdf": {
+    "status": "done",
+    "seconds": 45,
+    "error": null
+  },
+  "zephyr-gamma-balanced-factsheet.pdf": {
+    "status": "done",
+    "seconds": 61,
+    "error": null
+  }
+}
