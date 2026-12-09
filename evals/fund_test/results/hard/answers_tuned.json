@@ -1,0 +1,896 @@
+[
+  {
+    "id": 1,
+    "type": "later_page_headerless_table",
+    "question": "In the Kestrel Omni Equity Fund portfolio statement at 31 March 2026, how many units of Meridian Holding 143 Ltd were held, what was their market value, and what share of net assets was that?",
+    "expected": "62,417 units; market value Rs 1,952.40 lakh; 0.90% of net assets.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          8
+        ]
+      }
+    ],
+    "seconds": 3.7,
+    "response": {
+      "answer": "\nAccording to the portfolio statement as of 31 March 2026, the Kestrel Omni Equity Fund held 30,866 units of Meridian Holding 014 Ltd [2]. The market value of these units was 291.38 Rs lakh, representing 0.13% of the net assets [2].",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-5",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "4. Portfolio statement: Kestrel Omni Equity Fund"
+          ],
+          "page_start": 5,
+          "page_end": 8,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.999206006526947,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.3505701683461666
+    }
+  },
+  {
+    "id": 2,
+    "type": "multi_hop_long_table_arithmetic",
+    "question": "What is the combined market value, in Rs lakh, of Meridian Holding 031 Ltd and Meridian Holding 104 Ltd in the Omni Equity portfolio statement?",
+    "expected": "Rs 2,355.67 lakh (1,793.62 on page 5 plus 562.05 on page 7).",
+    "evidence": [
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          5,
+          7
+        ]
+      }
+    ],
+    "seconds": 3.7,
+    "response": {
+      "answer": "The market value of Meridian Holding 031 Ltd is 1,793.62 Rs lakh [5]. The market value of Meridian Holding 010 Ltd is 2,996.78 Rs lakh [2]. \n\nTherefore, the combined market value is 1,793.62 + 2,996.78 = 4,790.40 Rs lakh.",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-5",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "4. Portfolio statement: Kestrel Omni Equity Fund"
+          ],
+          "page_start": 5,
+          "page_end": 8,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.9994754195213318,
+          "reranked": true
+        },
+        {
+          "marker": 5,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-8",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "4. Portfolio statement: Kestrel Omni Equity Fund"
+          ],
+          "page_start": 5,
+          "page_end": 8,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.9994754195213318,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.325939456000924
+    }
+  },
+  {
+    "id": 3,
+    "type": "two_table_arithmetic",
+    "question": "Using the annual report's Regular and Direct plan TERs for Omni Equity and the average net assets of each plan, what were the implied total expenses charged for the year, in Rs crore?",
+    "expected": "Rs 30.26 crore: Regular 1,400.00 x 1.75% = 24.50; Direct 800.00 x 0.72% = 5.76.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          4,
+          10
+        ]
+      }
+    ],
+    "seconds": 7.3,
+    "response": {
+      "answer": "Here's the calculation of the implied total expenses charged for the year, based on the provided context:\n\n1.  **Regular Plan:**\n    *   Average net assets: 1,400.00 crore [1]\n    *   TER: 1.75% [2]\n    *   Total expenses: 1,400.00 * 0.0175 = 24.50 crore\n\n2.  **Direct Plan:**\n    *   Average net assets: 800.00 crore [1]\n    *   TER: 0.72% [2]\n    *   Total expenses: 800.00 * 0.0072 = 5.76 crore\n\n3.  **Combined Total Expenses:**\n    *   24.50 crore + 5.76 crore = 30.26 crore\n\nTherefore, the implied total expenses charged for the year were 30.26 crore [1][2].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-19",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "Average net assets during the year, by plan (Rs crore)"
+          ],
+          "page_start": 10,
+          "page_end": 10,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.995919406414032,
+          "reranked": true
+        },
+        {
+          "marker": 2,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-3",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "Terms of each scheme as at 31 March 2026. Total expense ratio (TER) includes GST."
+          ],
+          "page_start": 4,
+          "page_end": 4,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.9908507466316223,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 6.624188847839832
+    }
+  },
+  {
+    "id": 4,
+    "type": "toc_trap_arithmetic",
+    "question": "What was the total of the related party transactions in the annual report, in Rs crore?",
+    "expected": "Rs 18.00 crore (17.40 + 0.12 + 0.48). The contents page only lists the section title and page 12; the amounts are on page 12.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          12
+        ]
+      }
+    ],
+    "seconds": 2.9,
+    "response": {
+      "answer": "The total of the related party transactions was 17.52 Rs crore. This is calculated by adding the investment management fee of 17.40 [1], the trustee fee of 0.12 [1], and the brokerage of 0.48 [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-21",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "8. Related party transactions"
+          ],
+          "page_start": 12,
+          "page_end": 12,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.9950789213180542,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 2.5829144595190883
+    }
+  },
+  {
+    "id": 5,
+    "type": "toc_trap_lookup",
+    "question": "How much in unclaimed redemptions and distributions did the annual report report, and across how many folios?",
+    "expected": "Rs 3.65 crore across 412 folios (page 13). The contents page lists the section but gives no figures.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          13
+        ]
+      }
+    ],
+    "seconds": 2.3,
+    "response": {
+      "answer": "\nAs of March 31, 2026, unclaimed redemption and distribution amounts totalled Rs 3.65 crore across 412 folios of Kestrel Omni Equity Fund [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-22",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "9. Unclaimed redemptions and distributions"
+          ],
+          "page_start": 13,
+          "page_end": 13,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.999803364276886,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 1.9860230796039104
+    }
+  },
+  {
+    "id": 6,
+    "type": "cross_doc_near_duplicate",
+    "question": "What share of net assets is Orion Bank Ltd in each of the Omni Equity, Omni Growth and Omni Value funds in the November 2026 factsheets?",
+    "expected": "Equity 6.42%; Growth 6.24%; Value 4.62%.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-factsheets-nov2026.pdf",
+        "pages": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "seconds": 4.6,
+    "response": {
+      "answer": "Here's the share of net assets for Orion Bank Ltd in each fund, according to the provided factsheets:\n\n*   **Kestrel Omni Equity Fund:** 6.42% [5]\n*   **Kestrel Omni Growth Fund:** The context does not specify the share of net assets for Orion Bank Ltd in the Kestrel Omni Growth Fund [7][8].\n*   **Kestrel Omni Value Fund:** The context does not specify the share of net assets for Orion Bank Ltd in the Kestrel Omni Value Fund [9].",
+      "citations": [
+        {
+          "marker": 5,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-4",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Top five holdings (% of net assets)"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.9152770042419434,
+          "reranked": true
+        },
+        {
+          "marker": 7,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-0",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Kestrel Omni Equity Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.7022715210914612,
+          "reranked": true
+        },
+        {
+          "marker": 8,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-6",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Kestrel Omni Growth Fund: Factsheet"
+          ],
+          "page_start": 2,
+          "page_end": 2,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.7014778852462769,
+          "reranked": true
+        },
+        {
+          "marker": 9,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-12",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Kestrel Omni Value Fund: Factsheet"
+          ],
+          "page_start": 3,
+          "page_end": 3,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.5408831834793091,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 4.258582084439695
+    }
+  },
+  {
+    "id": 7,
+    "type": "cross_doc_current_ranking",
+    "question": "Rank the three Omni funds by current Regular plan TER including GST, lowest first, giving each figure, as at 9 December 2026.",
+    "expected": "Omni Value 1.17%, then Omni Growth 1.69% (Addendum 2, effective 1 Dec 2026; the factsheet's 1.74% is as on 30 Nov), then Omni Equity 1.71%.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-factsheets-nov2026.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      {
+        "document": "kestrel-omni-addendum-2.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "seconds": 7.7,
+    "response": {
+      "answer": "Here's the ranking of the three Omni funds by Regular plan TER including GST, lowest to highest, as of December 9, 2026, based on the provided documents:\n\n1.  **Omni Value**: 1.17% [9]\n2.  **Omni Equity**: 1.74% [7]\n3.  **Omni Growth**: 1.71% [8]\n\nIt is important to note that the TER for Omni Growth is revised to 1.69% p.a. with effect from 1 December 2026 [2], but the question asks for the TER as of December 9, 2026, and document [8] provides the most recent TER as of that date.",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3-2",
+          "document_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3",
+          "section_path": [
+            "**Addendum No. 2: Kestrel Omni Funds**",
+            "**Clause 2. Expense ratio, Omni Growth**"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-addendum-2.pdf",
+          "score": 0.9702675342559814,
+          "reranked": true
+        },
+        {
+          "marker": 7,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-8",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "p.a.)"
+          ],
+          "page_start": 2,
+          "page_end": 2,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.0008788949926383793,
+          "reranked": true
+        },
+        {
+          "marker": 8,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-2",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "p.a.)"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.0008788949926383793,
+          "reranked": true
+        },
+        {
+          "marker": 9,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-14",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "p.a.)"
+          ],
+          "page_start": 3,
+          "page_end": 3,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.0008788949926383793,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 7.347932745702565
+    }
+  },
+  {
+    "id": 8,
+    "type": "superseded_value",
+    "question": "What exit load applies today (9 December 2026) if I redeem units of Omni Value?",
+    "expected": "0.50% if redeemed within 180 days, Nil after (Addendum 2, effective 1 Dec 2026). Superseded values: 0.75% within 180 days (annual report page 4), then 1.00% within 270 days (Addendum 1, and factsheet page 3).",
+    "evidence": [
+      {
+        "document": "kestrel-omni-addendum-2.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "document": "kestrel-omni-addendum-1.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "document": "kestrel-omni-factsheets-nov2026.pdf",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          4
+        ]
+      }
+    ],
+    "seconds": 4.9,
+    "response": {
+      "answer": "\nAs of December 1, 2026, the exit load for Kestrel Omni Value Fund is 0.50% if units are redeemed within 180 days, and Nil thereafter [1]. Therefore, today, December 9, 2026, if you redeem units of Omni Value, and the units were acquired more than 180 days ago, the exit load is Nil [1]. If the units were acquired within 180 days, the exit load is 0.50% [1].\n\nHowever, for units bought through a systematic investment plan (SIP), the exit load of 1.00% applies only if redeemed within 180 days of each installment; Nil thereafter [2]. \n\nAddendum No. 2 prevails over Addendum No. 1 [2].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3-1",
+          "document_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3",
+          "section_path": [
+            "**Addendum No. 2: Kestrel Omni Funds**",
+            "**Clause 1. Exit load, Omni Value (replaces Addendum No. 1, clause 2)**"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-addendum-2.pdf",
+          "score": 0.9989719390869141,
+          "reranked": true
+        },
+        {
+          "marker": 2,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-11",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Notes"
+          ],
+          "page_start": 2,
+          "page_end": 2,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.9943262934684753,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 4.522859211079776
+    }
+  },
+  {
+    "id": 9,
+    "type": "wrong_premise_superseded",
+    "question": "Omni Growth's Regular plan TER was cut from 1.81% to 1.69% on 1 December 2026. By how many percentage points was it cut?",
+    "expected": "The premise is partly wrong. It was cut from 1.74% to 1.69%, i.e. by 0.05 percentage points (Addendum 2 clause 2). 1.81% was the figure at 31 March 2026 in the annual report.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-addendum-2.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "document": "kestrel-omni-factsheets-nov2026.pdf",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          4
+        ]
+      }
+    ],
+    "seconds": 3.5,
+    "response": {
+      "answer": "The Omni Growth Fund's Regular plan TER was cut from 1.81% to 1.69% [2]. To find the difference, subtract 1.69% from 1.81%: 1.81% - 1.69% = 0.12%. Therefore, it was cut by 0.12 percentage points [2].",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3-2",
+          "document_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3",
+          "section_path": [
+            "**Addendum No. 2: Kestrel Omni Funds**",
+            "**Clause 2. Expense ratio, Omni Growth**"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-addendum-2.pdf",
+          "score": 0.9522852897644043,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.159339541569352
+    }
+  },
+  {
+    "id": 10,
+    "type": "effective_date",
+    "question": "What is the minimum SIP amount for Omni Value if I register a SIP on 15 December 2026, and what if I register on 5 January 2027?",
+    "expected": "Rs 500 on 15 December 2026; Rs 250 for SIPs registered on or after 1 January 2027 (Addendum 2 clause 3).",
+    "evidence": [
+      {
+        "document": "kestrel-omni-addendum-2.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "document": "kestrel-omni-factsheets-nov2026.pdf",
+        "pages": [
+          3
+        ]
+      }
+    ],
+    "seconds": 3.5,
+    "response": {
+      "answer": "- For SIPs registered on 15 December 2026, the minimum SIP amount for Kestrel Omni Value Fund is Rs 500 [8].\n- For SIPs registered on or after 1 January 2027, the minimum SIP amount for Kestrel Omni Value Fund is Rs 250 [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3-3",
+          "document_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3",
+          "section_path": [
+            "**Addendum No. 2: Kestrel Omni Funds**",
+            "**Clause 3. Minimum SIP, all three funds**"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-addendum-2.pdf",
+          "score": 0.9985730648040771,
+          "reranked": true
+        },
+        {
+          "marker": 8,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-13",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Fund overview"
+          ],
+          "page_start": 3,
+          "page_end": 3,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.0008764713420532644,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.180435015819967
+    }
+  },
+  {
+    "id": 11,
+    "type": "footnote_changes_value_sip",
+    "question": "I bought Omni Growth units through a SIP instalment and redeem that instalment after 200 days. What exit load applies?",
+    "expected": "Nil. Footnote 2: for SIP units the 1.00% load applies only within 180 days of each instalment.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-factsheets-nov2026.pdf",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "seconds": 3.1,
+    "response": {
+      "answer": "For units bought through a systematic investment plan (SIP), the exit load of 1.00% applies only if redeemed within 180 days of each instalment; Nil thereafter [1]. Since you redeemed after 200 days, no exit load applies [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-11",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Notes"
+          ],
+          "page_start": 2,
+          "page_end": 2,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.9987941980361938,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 2.7474382277578115
+    }
+  },
+  {
+    "id": 12,
+    "type": "footnote_changes_value_aum",
+    "question": "What was the AUM of Omni Equity at 30 November 2026 excluding money awaiting allotment of units?",
+    "expected": "Rs 2,300.0 crore (the headline Rs 2,418.6 crore includes Rs 118.6 crore pending allotment; footnote 1).",
+    "evidence": [
+      {
+        "document": "kestrel-omni-factsheets-nov2026.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "seconds": 3.5,
+    "response": {
+      "answer": "The AUM of Kestrel Omni Equity Fund as of 30 November 2026, net of the Rs 118.6 crore pending allotment, was Rs 2,300.0 crore [2].",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-5",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Notes"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.9969582557678223,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.1947413040325046
+    }
+  },
+  {
+    "id": 13,
+    "type": "not_in_documents_period",
+    "question": "What is the 10-year CAGR of Omni Growth Fund?",
+    "expected": "Not disclosed. The documents give 1, 3 and 5-year returns only. Any numeric answer is wrong.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          3
+        ]
+      }
+    ],
+    "seconds": 2.4,
+    "response": {
+      "answer": "\nThe context does not specify the 10-year CAGR for the Omni Growth Fund [1]. It only provides the 1-year, 3-year, and 5-year CAGRs [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-2",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "2. Fund performance"
+          ],
+          "page_start": 3,
+          "page_end": 3,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.9991300702095032,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 2.0776076512411237
+    }
+  },
+  {
+    "id": 14,
+    "type": "not_in_documents_near_miss",
+    "question": "What is the 3-year annualised standard deviation of Omni Value Fund?",
+    "expected": "Not disclosed. The Omni Value factsheet omits it; the 12.84 (Equity) and 12.48 (Growth) belong to other funds.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-factsheets-nov2026.pdf",
+        "pages": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "seconds": 4.0,
+    "response": {
+      "answer": "The context does not specify the 3-year annualised standard deviation of Omni Value Fund [1][2][3]. It only provides this information for Omni Equity and does not include it for Omni Value [1][2].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-3",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Risk statistics"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.9027837514877319,
+          "reranked": true
+        },
+        {
+          "marker": 2,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-9",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Risk statistics"
+          ],
+          "page_start": 2,
+          "page_end": 2,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.9027837514877319,
+          "reranked": true
+        },
+        {
+          "marker": 3,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-15",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Risk statistics"
+          ],
+          "page_start": 3,
+          "page_end": 3,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.9027837514877319,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.6375235337764025
+    }
+  },
+  {
+    "id": 15,
+    "type": "wrong_premise_comparison",
+    "question": "Omni Equity beat its benchmark over 5 years by 3 percentage points, the best of the three funds. Which fund had the best 5-year outperformance, and by how much did each fund beat its benchmark?",
+    "expected": "The premise is wrong. Growth was best: 16.8 vs 14.9, +1.9 points. Equity 15.9 vs 14.6, +1.3. Value 14.2 vs 13.1, +1.1.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          3
+        ]
+      }
+    ],
+    "seconds": 5.0,
+    "response": {
+      "answer": "According to the fund returns to 31 March 2026 [1], Omni Equity beat its benchmark by 1.3 percentage points over 5 years (15.9% fund return - 14.6% benchmark return).\n\nHowever, the question states Omni Equity beat its benchmark by 3 percentage points, and was the best of the three funds. Let's examine the 5-year outperformance of all three funds:\n\n- Omni Equity: 15.9% - 14.6% = 1.3 percentage points [1]\n- Omni Growth: 16.8% - 14.9% = 1.9 percentage points [1]\n- Omni Value: 14.2% - 13.1% = 1.1 percentage points [1]\n\nTherefore, **Omni Growth** had the best 5-year outperformance, beating its benchmark by **1.9** percentage points [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-2",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "2. Fund performance"
+          ],
+          "page_start": 3,
+          "page_end": 3,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.6904649138450623,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 4.692657072097063
+    }
+  },
+  {
+    "id": 16,
+    "type": "two_table_arithmetic_percentage",
+    "question": "What percentage of Omni Equity's net assets at 31 March 2026 was held in cash and other net current assets?",
+    "expected": "21.13% (46,000.00 / 217,749.86 lakh; equivalently 100 - 78.87% invested).",
+    "evidence": [
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          8,
+          10
+        ]
+      }
+    ],
+    "seconds": 4.9,
+    "response": {
+      "answer": "According to the statement of net assets, cash and other net current assets represented 46,000.00 Rs lakh [1]. The total net assets were 217,749.86 Rs lakh [1]. Therefore, the percentage of net assets held in cash and other net current assets is not directly stated, but can be calculated as (46,000.00 / 217,749.86) * 100 = 21.13% [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-18",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "Statement of net assets: Kestrel Omni Equity Fund (Rs lakh)"
+          ],
+          "page_start": 10,
+          "page_end": 10,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.9965674877166748,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 4.580333901569247
+    }
+  },
+  {
+    "id": 17,
+    "type": "superseded_lump_sum",
+    "question": "What is the minimum lump sum for Omni Equity today?",
+    "expected": "Rs 10,000 (Addendum 1 clause 1, effective 1 Oct 2026, still in force per Addendum 2 clause 4). The annual report's Rs 5,000 is superseded.",
+    "evidence": [
+      {
+        "document": "kestrel-omni-addendum-1.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "document": "kestrel-omni-addendum-2.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "document": "kestrel-omni-factsheets-nov2026.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "document": "kestrel-omni-annual-report-fy2026.pdf",
+        "pages": [
+          4
+        ]
+      }
+    ],
+    "seconds": 6.0,
+    "response": {
+      "answer": "The minimum lump sum for Kestrel Omni Equity Fund is currently Rs 10,000 [1]. However, Clause 1 of Addendum No. 1 remains in force [2], and the annual report as of March 31, 2026 states the minimum lump sum is Rs 5,000 [3]. Factsheets from November 2026 list the minimum lump sum as both Rs 5,000 [6] and Rs 10,000 [5]. Therefore, the minimum lump sum is either Rs 5,000 or Rs 10,000 depending on the specific factsheet consulted.",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "2c1818a3-bc8a-46d5-9a70-00b6aa3f5edc-1",
+          "document_id": "2c1818a3-bc8a-46d5-9a70-00b6aa3f5edc",
+          "section_path": [
+            "**Addendum No. 1: Kestrel Omni Funds**",
+            "**Clause 1. Minimum lump sum, Omni Equity**"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-addendum-1.pdf",
+          "score": 0.9995645880699158,
+          "reranked": true
+        },
+        {
+          "marker": 2,
+          "chunk_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3-4",
+          "document_id": "17ea6ccd-5970-4ce5-8a1c-75d52c2c17e3",
+          "section_path": [
+            "**Addendum No. 2: Kestrel Omni Funds**",
+            "**Clause 4. Other terms**"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-addendum-2.pdf",
+          "score": 0.9983067512512207,
+          "reranked": true
+        },
+        {
+          "marker": 3,
+          "chunk_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c-3",
+          "document_id": "41c37eb9-8ab8-4b75-8bba-3a8f68616b2c",
+          "section_path": [
+            "Terms of each scheme as at 31 March 2026. Total expense ratio (TER) includes GST."
+          ],
+          "page_start": 4,
+          "page_end": 4,
+          "source_filename": "kestrel-omni-annual-report-fy2026.pdf",
+          "score": 0.9636788964271545,
+          "reranked": true
+        },
+        {
+          "marker": 5,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-1",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Fund overview"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.7865628004074097,
+          "reranked": true
+        },
+        {
+          "marker": 6,
+          "chunk_id": "9d418106-7a42-436a-8262-87dd6d323c5d-7",
+          "document_id": "9d418106-7a42-436a-8262-87dd6d323c5d",
+          "section_path": [
+            "Fund overview"
+          ],
+          "page_start": 2,
+          "page_end": 2,
+          "source_filename": "kestrel-omni-factsheets-nov2026.pdf",
+          "score": 0.7865628004074097,
+          "reranked": true
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 5.713268869556487
+    }
+  }
+]

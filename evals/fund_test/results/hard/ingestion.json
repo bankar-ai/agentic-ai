@@ -1,0 +1,22 @@
+{
+  "kestrel-omni-addendum-1.pdf": {
+    "status": "done",
+    "seconds": 55,
+    "error": null
+  },
+  "kestrel-omni-addendum-2.pdf": {
+    "status": "done",
+    "seconds": 6,
+    "error": null
+  },
+  "kestrel-omni-annual-report-fy2026.pdf": {
+    "status": "done",
+    "seconds": 467,
+    "error": null
+  },
+  "kestrel-omni-factsheets-nov2026.pdf": {
+    "status": "done",
+    "seconds": 131,
+    "error": null
+  }
+}

@@ -395,3 +395,9 @@ One open item: `AGT-033` (Backlog) — characterize and decide whether to mitiga
 else is resolved. Anyone demoing this project live needs their own `enterprise-rag-platform`
 account with real content already ingested on it — that's the demo's only precondition, and it's
 a per-demo setup step, not a standing gap in the project itself.
+
+## Hard question set run (2026-12-09, AGT-080/081)
+
+Plain RAG on 17 hard questions: default 9 fully correct, tuned 10 (graded by Claude, owner check pending). Both are
+below the design section 12 line, so the written gate says continue to phase 3; the decision is the owner's.
+Details in `evals/fund_test/results/hard/RESULTS.md`.
