@@ -5,10 +5,8 @@ Tickets Touched: None yet (design phase only; tickets to be created from the imp
 
 ## Decisions
 
-- **Target role resolved**: Senior Python Developer with genuine GenAI/LLM backend ownership, per
-  the signed-off "Next Role Requirements — Pankajkumar Bankar" (v3, Aug 2026). Non-negotiable:
-  real multi-agent/agentic work (not single-shot LLM calls), protocols (MCP/A2A), technical
-  leadership signal via documented architecture reasoning.
+- **Project requirements resolved**: real multi-agent/agentic work (not single-shot LLM calls),
+  protocols (MCP/A2A), and documented architecture reasoning.
 - **Standalone vs. integrated with `enterprise-rag-platform`**: reversed mid-session from
   "standalone" to "depends on it via MCP" — the agentic layer calls the RAG platform's retrieval
   API as a tool, reusing its existing FAISS/Ollama infra rather than rebuilding retrieval.

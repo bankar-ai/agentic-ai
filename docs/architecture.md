@@ -2,11 +2,11 @@
 
 ## Project Overview
 
-Portfolio project demonstrating agentic AI fundamentals, built for **interview preparation** —
-depth and correctness on core agent concepts (tool use, grounding/verification, multi-agent
-orchestration, evaluation) for a Senior Python Developer role with genuine GenAI/agentic
-ownership. See `docs/superpowers/specs/2026-09-28-agentic-rag-orchestration-design.md` for the
-full design rationale and `.ai/sessions/2026-09-28-agentic-rag-brainstorming.md` for the decision
+Portfolio project demonstrating agentic AI fundamentals, with the emphasis on depth and
+correctness in the core agent concepts: tool use, grounding and verification, multi-agent
+orchestration, and evaluation. See
+`docs/superpowers/specs/2026-09-28-agentic-rag-orchestration-design.md`
+for the full design rationale and `.ai/sessions/2026-09-28-agentic-rag-brainstorming.md` for the decision
 trail (including two use-case pivots before landing on the final scope).
 
 ## What This Is

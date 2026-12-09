@@ -5,21 +5,16 @@ Date: 2026-09-28
 
 ## Purpose
 
-Portfolio project for interview preparation, targeting a **Senior Python Developer role with
-genuine GenAI/LLM backend ownership** (per the signed-off "Next Role Requirements — Pankajkumar
-Bankar", v3, Aug 2026, provided in conversation). That doc requires, as non-negotiable "must
-include" items:
+Portfolio project demonstrating agentic AI in a production-style backend service. It aims to
+show:
 
-- Real GenAI/LLM engineering (RAG, agents, prompt engineering) in production services, not a
-  legacy backend with no AI component
-- **Agentic AI / multi-agent ecosystem work** — agent orchestration, multi-agent systems,
-  protocols like MCP/A2A — explicitly not single-shot LLM calls
-- Technical leadership scope (architecture input, code review judgment) — demonstrated here via
-  documented, defensible design decisions (this spec, ADRs), not just working code
+- Real LLM engineering (RAG, agents, prompt engineering) inside a deployed service
+- **Multi-agent orchestration** and tool protocols such as MCP and A2A-style handoffs, not
+  single-shot LLM calls
+- Documented, defensible design decisions (this spec, ADRs), not just working code
 
-This project is scoped to satisfy those requirements directly, alongside the existing
-`enterprise-rag-platform` project (RAG retrieval engine) and the still-hypothetical LLMOps &
-Evaluation Platform.
+It sits alongside the existing `enterprise-rag-platform` project (RAG retrieval engine) and the
+still-hypothetical LLMOps & Evaluation Platform.
 
 ## Relationship to `enterprise-rag-platform`
 
@@ -72,8 +67,7 @@ correction-loop shape above; a linear chain framework would not naturally expres
 retry/refuse branches.
 
 Structured I/O: **PydanticAI** for agent boundaries and tool outputs — validated, typed messages
-between agents and tools rather than free-text parsing. Matches the specific tooling named in the
-target role's JDs.
+between agents and tools rather than free-text parsing.
 
 ## Protocols
 
@@ -108,9 +102,8 @@ scope (requires 2-4 CPU / 4-16GB RAM, incompatible with this portfolio's thin-ho
 constraint).
 
 Each agent hop is traced: Gatekeeper decisions (grade + rationale), Research tool calls and
-strategy chosen, Verifier groundedness verdicts, refusal outcomes. This is the project's answer to
-the target role's "AI evaluation pipelines... traceability and auditability of AI behavior"
-requirement.
+strategy chosen, Verifier groundedness verdicts, refusal outcomes. This gives the evaluation work
+traceability and auditability of AI behaviour.
 
 **Sequencing dependency, not a design gap:** `ERP-112` is Backlog in `enterprise-rag-platform` as
 of this writing. Confirmed with the project owner that ERP-112 will be completed (Langfuse account
@@ -130,7 +123,7 @@ milestone, not block all other work on it.
 ## Serving
 
 - **FastAPI** `POST /query`, streaming the agent trace (plan/grading/retrieval/verification steps,
-  not just the final answer) via Server-Sent Events — doubles as a stronger interview demo and as
+  not just the final answer) via Server-Sent Events — makes a clearer demo and is
   the natural hook for evaluation tracing.
 - **Demo UI lives in this repo, not `enterprise-rag-platform`**, deliberately: this project
   consumes the RAG platform as a decoupled service over MCP, and the two systems staying
@@ -153,7 +146,7 @@ milestone, not block all other work on it.
   zero-cost constraint.
 - Deployment follows the shared portfolio pattern in `D:\github-projects\infrastructure-options.md`
   (thin always-on host, "live cheaply for a bounded window, then tear down") — stood up only when
-  a live link is actually needed (e.g. a live interview stage), torn down otherwise.
+  a live link is actually needed (e.g. for a scheduled demo), torn down otherwise.
 
 ## Testing
 

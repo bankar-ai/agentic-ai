@@ -31,7 +31,7 @@ None currently.
 - **Hosting target for this project's own service** (2026-10-01, `AGT-005`): Cloud Run, decided by
   the project owner — zero free-tier cost, isolated from `rag-platform-host`'s thin resource
   budget. Live at `https://agentic-ai-167676028188.us-central1.run.app`.
-- **Target role/interview type, framework-vs-from-scratch, concrete use case/scope** (2026-09-28
+- **Skills to emphasise, framework-vs-from-scratch, concrete use case/scope** (2026-09-28
   brainstorming session). See
   `docs/superpowers/specs/2026-09-28-agentic-rag-orchestration-design.md` for the full design and
   `.ai/sessions/2026-09-28-agentic-rag-brainstorming.md` for the decision trail (including two
