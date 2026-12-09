@@ -12,6 +12,8 @@ owner 2026-10-05 after an explicit trade-off discussion (`AGT-051`): storing ano
 refresh token is a trust-model decision, not just an engineering one.
 """
 
+import hashlib
+
 import asyncpg
 
 from app.core.db import get_pool, tenant_scoped
@@ -33,33 +35,44 @@ CREATE POLICY user_sessions_tenant_isolation ON user_sessions
 """
 
 
+def session_key(access_token: str) -> str:
+    """The row a login's refresh token is stored under: a hash of the exact access token issued.
+
+    Only a caller holding that token can reach the row. Never key on a claim read out of the token:
+    this app cannot verify its signature, so a claim is just something the caller typed (AGT-060).
+    The `user_id` column and its row-level security policy hold this key unchanged.
+    """
+    return hashlib.sha256(access_token.encode()).hexdigest()
+
+
 class SessionStore:
     def __init__(self, pool: asyncpg.Pool):
         self._pool = pool
 
-    async def save_refresh_token(self, user_id: str, refresh_token: str) -> None:
-        """Upsert -- a fresh login or a rotated refresh token both just replace whatever was
-        stored, there is only ever one live refresh token per user."""
-        async with tenant_scoped(self._pool, user_id) as conn:
+    async def save_refresh_token(self, key: str, refresh_token: str) -> None:
+        """Upsert under `session_key(...)` -- a rotated refresh token replaces the previous one."""
+        async with tenant_scoped(self._pool, key) as conn:
             await conn.execute(
                 """
                 INSERT INTO user_sessions (user_id, refresh_token, updated_at)
                 VALUES ($1, $2, now())
                 ON CONFLICT (user_id) DO UPDATE SET refresh_token = $2, updated_at = now()
                 """,
-                user_id,
+                key,
                 refresh_token,
             )
 
-    async def get_refresh_token(self, user_id: str) -> str | None:
-        async with tenant_scoped(self._pool, user_id) as conn:
-            return await conn.fetchval("SELECT refresh_token FROM user_sessions WHERE user_id = $1", user_id)
+    async def get_refresh_token(self, key: str) -> str | None:
+        async with tenant_scoped(self._pool, key) as conn:
+            return await conn.fetchval("SELECT refresh_token FROM user_sessions WHERE user_id = $1", key)
 
-    async def delete(self, user_id: str) -> None:
-        """Called when a stored refresh token turns out to be invalid/revoked server-side --
-        no point keeping a dead credential around for the next attempt to fail on again."""
-        async with tenant_scoped(self._pool, user_id) as conn:
-            await conn.execute("DELETE FROM user_sessions WHERE user_id = $1", user_id)
+    async def delete(self, key: str, refresh_token: str) -> None:
+        """Drop a refresh token the platform rejected. Only that exact value: another request or
+        instance may already have saved a newer, working one under the same key."""
+        async with tenant_scoped(self._pool, key) as conn:
+            await conn.execute(
+                "DELETE FROM user_sessions WHERE user_id = $1 AND refresh_token = $2", key, refresh_token
+            )
 
 
 _schema_ready = False

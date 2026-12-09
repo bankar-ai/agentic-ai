@@ -14,8 +14,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from app.core.config import get_settings
-from app.core.query_cache import decode_user_id
-from app.core.session_store import get_session_store
+from app.core.session_store import get_session_store, session_key
 from app.rag_client.auth import RagPlatformAuthError, login_and_extract_session
 
 router = APIRouter(tags=["auth"])
@@ -42,7 +41,7 @@ async def login(request: LoginRequest) -> LoginResponse:
 
     AGT-051: also captures the `refresh_token` cookie `enterprise-rag-platform` sets on this same
     response (readable here because `httpOnly` only blocks *browser* JS, not this server-side
-    client) and stores it server-side, keyed by the decoded user id -- enabling
+    client) and stores it server-side, keyed by a hash of the access token issued here -- enabling
     `StaticTokenAuth.refresh()` to silently renew the session later instead of forcing a re-login
     every ~30 minutes. Best-effort: a storage failure here must never break login itself, since
     the access/csrf token pair already works without it (just without silent refresh).
@@ -60,9 +59,8 @@ async def login(request: LoginRequest) -> LoginResponse:
         if refresh_token:
             try:
                 session_store = await get_session_store(settings.database_url)
-                user_id = decode_user_id(access_token)
-                if session_store is not None and user_id is not None:
-                    await session_store.save_refresh_token(user_id, refresh_token)
+                if session_store is not None:
+                    await session_store.save_refresh_token(session_key(access_token), refresh_token)
             except Exception:
                 logger.exception("Failed to store refresh token for silent renewal (non-fatal)")
 

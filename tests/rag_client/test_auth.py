@@ -1,9 +1,11 @@
+import asyncio
 import base64
 import json
 
 import httpx
 import pytest
 
+from app.core.session_store import session_key
 from app.rag_client.auth import RagPlatformAuth, RagPlatformAuthError, StaticTokenAuth
 
 
@@ -27,9 +29,10 @@ class _FakeSessionStore:
     async def save_refresh_token(self, user_id: str, refresh_token: str) -> None:
         self._tokens[user_id] = refresh_token
 
-    async def delete(self, user_id: str) -> None:
-        self.deleted.append(user_id)
-        self._tokens.pop(user_id, None)
+    async def delete(self, key: str, refresh_token: str) -> None:
+        if self._tokens.get(key) == refresh_token:
+            self.deleted.append(key)
+            self._tokens.pop(key)
 
 
 @pytest.fixture
@@ -121,7 +124,7 @@ async def test_static_token_auth_refresh_raises_when_no_stored_refresh_token():
 @pytest.mark.asyncio
 async def test_static_token_auth_silently_refreshes_with_a_stored_refresh_token():
     access_token = _fake_jwt("user-1")
-    store = _FakeSessionStore({"user-1": "stored-refresh-token"})
+    store = _FakeSessionStore({session_key(access_token): "stored-refresh-token"})
 
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path == "/auth/refresh"
@@ -143,7 +146,7 @@ async def test_static_token_auth_silently_refreshes_with_a_stored_refresh_token(
 @pytest.mark.asyncio
 async def test_static_token_auth_saves_a_rotated_refresh_token():
     access_token = _fake_jwt("user-1")
-    store = _FakeSessionStore({"user-1": "old-refresh-token"})
+    store = _FakeSessionStore({session_key(access_token): "old-refresh-token"})
 
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(
@@ -159,7 +162,7 @@ async def test_static_token_auth_saves_a_rotated_refresh_token():
         auth = StaticTokenAuth(access_token, "old-csrf", store, client)
         await auth.refresh()
 
-    assert await store.get_refresh_token("user-1") == "rotated-refresh-token"
+    assert await store.get_refresh_token(session_key(access_token)) == "rotated-refresh-token"
 
 
 @pytest.mark.asyncio
@@ -167,7 +170,7 @@ async def test_static_token_auth_deletes_a_dead_stored_refresh_token_and_raises(
     """The platform rejecting the stored refresh token (expired/revoked server-side) must clean
     it up, not keep retrying a credential that will never work again."""
     access_token = _fake_jwt("user-1")
-    store = _FakeSessionStore({"user-1": "dead-refresh-token"})
+    store = _FakeSessionStore({session_key(access_token): "dead-refresh-token"})
 
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(401, json={"detail": "Invalid or expired refresh token"})
@@ -177,5 +180,78 @@ async def test_static_token_auth_deletes_a_dead_stored_refresh_token_and_raises(
         with pytest.raises(RagPlatformAuthError):
             await auth.refresh()
 
-    assert store.deleted == ["user-1"]
-    assert await store.get_refresh_token("user-1") is None
+    assert store.deleted == [session_key(access_token)]
+    assert await store.get_refresh_token(session_key(access_token)) is None
+
+
+def _refreshed(csrf: str, access: str, refresh: str) -> httpx.Response:
+    return httpx.Response(
+        200,
+        json={"user_id": "user-1", "csrf_token": csrf},
+        headers=[
+            ("set-cookie", f"access_token={access}; Path=/; HttpOnly"),
+            ("set-cookie", f"refresh_token={refresh}; Path=/; HttpOnly"),
+        ],
+    )
+
+
+@pytest.mark.asyncio
+async def test_forged_token_with_another_users_sub_cannot_refresh():
+    issued = _fake_jwt("user-1")
+    forged = issued.rsplit(".", 1)[0] + ".forged"
+    # The second row is a leftover from before AGT-060, when rows were keyed by user id.
+    store = _FakeSessionStore({session_key(issued): "victims-refresh-token", "user-1": "legacy-refresh-token"})
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        return _refreshed("new-csrf", "new-access", "rotated")
+
+    async with httpx.AsyncClient(base_url="http://rag.test", transport=httpx.MockTransport(handler)) as client:
+        auth = StaticTokenAuth(forged, "any-csrf", store, client)
+        with pytest.raises(RagPlatformAuthError):
+            await auth.refresh()
+
+    assert calls == []
+    assert await store.get_refresh_token(session_key(issued)) == "victims-refresh-token"
+
+
+@pytest.mark.asyncio
+async def test_rotation_keeps_the_issued_token_as_the_key():
+    """The browser keeps sending the token it was given at login, so a second renewal must work."""
+    access_token = _fake_jwt("user-1")
+    store = _FakeSessionStore({session_key(access_token): "refresh-1"})
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return _refreshed("csrf-2", "access-2", "refresh-2")
+
+    async with httpx.AsyncClient(base_url="http://rag.test", transport=httpx.MockTransport(handler)) as client:
+        auth = StaticTokenAuth(access_token, "csrf-1", store, client)
+        await auth.refresh()
+        await auth.refresh()
+
+    assert await store.get_refresh_token(session_key(access_token)) == "refresh-2"
+
+
+@pytest.mark.asyncio
+async def test_concurrent_refreshes_of_one_session_all_succeed():
+    """The platform accepts each refresh token once; parallel requests must not race for it."""
+    access_token = _fake_jwt("user-1")
+    store = _FakeSessionStore({session_key(access_token): "refresh-0"})
+    current = ["refresh-0"]
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        presented = request.headers["cookie"].split(";")[0].removeprefix("refresh_token=")
+        await asyncio.sleep(0.01)
+        if presented != current[0]:
+            return httpx.Response(401)
+        current[0] = f"refresh-{int(presented.rsplit('-', 1)[1]) + 1}"
+        return _refreshed("new-csrf", "new-access", current[0])
+
+    async with httpx.AsyncClient(base_url="http://rag.test", transport=httpx.MockTransport(handler)) as client:
+        results = await asyncio.gather(
+            *(StaticTokenAuth(access_token, "csrf", store, client).refresh() for _ in range(2))
+        )
+
+    assert results == [("new-access", "new-csrf")] * 2
+    assert await store.get_refresh_token(session_key(access_token)) == "refresh-2"

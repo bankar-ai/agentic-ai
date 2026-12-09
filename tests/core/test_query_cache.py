@@ -1,38 +1,15 @@
-import base64
 import json
 from datetime import UTC, datetime
 
 import pytest
 
-from app.core.query_cache import QueryCache, decode_user_id, normalize_question
+from app.core.query_cache import QueryCache, normalize_question
 from tests.core._fake_pool import FakePool
-
-
-def _fake_jwt(payload: dict) -> str:
-    def b64(obj) -> str:
-        return base64.urlsafe_b64encode(json.dumps(obj).encode()).decode().rstrip("=")
-
-    return f"{b64({'alg': 'HS256'})}.{b64(payload)}.fakesignature"
 
 
 def test_normalize_question_is_case_and_whitespace_insensitive():
     assert normalize_question("  What IS   the capital?  ") == "what is the capital?"
     assert normalize_question("What is the capital?") == normalize_question("what   is the capital?")
-
-
-def test_decode_user_id_reads_the_sub_claim():
-    token = _fake_jwt({"sub": "989196ec-b5f7-4cbc-8acf-8506cf4ffcfc", "role": "user"})
-    assert decode_user_id(token) == "989196ec-b5f7-4cbc-8acf-8506cf4ffcfc"
-
-
-def test_decode_user_id_returns_none_for_malformed_token():
-    assert decode_user_id("not-a-jwt") is None
-    assert decode_user_id("") is None
-
-
-def test_decode_user_id_returns_none_when_sub_is_missing():
-    token = _fake_jwt({"role": "user"})
-    assert decode_user_id(token) is None
 
 
 @pytest.mark.asyncio

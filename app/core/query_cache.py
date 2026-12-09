@@ -14,7 +14,6 @@ Entirely optional: `DATABASE_URL` unset means `get_query_cache` returns `None` a
 database existing.
 """
 
-import base64
 import json
 from datetime import UTC, datetime, timedelta
 
@@ -62,25 +61,6 @@ def normalize_question(question: str) -> str:
     entry, but no semantic/embedding matching (YAGNI: a literal repeat is the common case this
     was asked for, not near-duplicate detection)."""
     return " ".join(question.strip().lower().split())
-
-
-def decode_user_id(access_token: str) -> str | None:
-    """Best-effort decode of the JWT's `sub` claim -- deliberately NOT signature-verified.
-    `agentic-ai` doesn't hold `enterprise-rag-platform`'s signing key, and doesn't need to: that
-    platform already validated this token when it issued it and when it serves the actual
-    retrieval request this token is forwarded to. Used here only as a cache/history grouping key,
-    never as an auth decision -- a malformed or tampered token just means no cache key (falls
-    back to always-miss), not a security gap, since forwarded requests still live or die on that
-    platform's own validation. Returns None on any malformed input.
-    """
-    try:
-        payload_b64 = access_token.split(".")[1]
-        padded = payload_b64 + "=" * (-len(payload_b64) % 4)
-        payload = json.loads(base64.urlsafe_b64decode(padded))
-        sub = payload.get("sub")
-        return sub if isinstance(sub, str) else None
-    except (IndexError, ValueError):
-        return None
 
 
 class CachedQueryResult(BaseModel):
