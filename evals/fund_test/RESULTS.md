@@ -29,6 +29,34 @@ parsed correctly. Both met: every table value checked in the stored chunks match
    load" sentence.
 4. **Long table cut** into pieces; later pieces have no header row.
 
+## After ERP-138 (2026-12-09): passages labelled with document and section
+Same four documents, 15 questions and two settings; fresh account so every document was re-indexed;
+answers by the same model; raw answers in `results/after-erp138/`. One run each, graded by hand by
+Claude; the owner has not yet checked the grading.
+
+| Setting | Before | After | Fully correct after |
+|---|---|---|---|
+| default (top 5, no rerank) | 6 / 15 | **12 / 15** | 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15 |
+| tuned (top 10, rerank, section expansion) | 9 / 15 | **11 / 15** | 2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15 |
+
+Still wrong:
+- **Q1** (both): Alpha's load for 8 months given as 2.00% (should be 1.00%, the 91-365 day band). A
+  reading error, not a mix-up of funds.
+- **Q7** (both): Gamma's and Beta's risk level "not specified". The text is inside a graphic that the
+  parser dropped (cause 2 above), so labelling cannot fix it.
+- **Q8** (both): the combined question inherits Q7; the default run also misses Beta's expense ratio, and
+  the tuned run lists fund managers and inception dates as "not disclosed" although Q15 shows they are.
+- **Q11** (tuned only): said Gamma's minimum SIP is Rs 5,000 (it is Rs 1,000); the default run was right.
+  The same question flipped between settings, so expect run-to-run variation.
+
+The confident cross-fund mix-ups of the first baseline (Q4, Q8 Gamma's load as Beta's; Q14; Q15) are
+gone except Q11 in the tuned run.
+
+**Gate** (spec section 12, "continue only if fewer than 12 of 15 are fully correct"): default scores
+exactly 12 and tuned 11, so the result sits on the threshold. Table parsing is unchanged (checked
+before). With one run each and the owner's check pending, this is not a clear pass or fail; the questions
+are now too easy to show what an agent adds.
+
 ## Timing
 Ingestion: 16 to 182 s per file. Answers mostly 2 to 14 s; four default-run answers took 42 to 63 s
 (cause not investigated).
