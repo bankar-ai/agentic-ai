@@ -5,7 +5,12 @@ Once a decision is made, remove it from here and write it up in `.ai/adr/`.
 
 ## Open
 
-None currently.
+- **Unified Agentic RAG design** (approved by the owner 2026-12-08):
+  `docs/superpowers/specs/2026-12-08-unified-agentic-rag-design.md`. No product code changed yet.
+  - Phase 0 (AGT-060, ERP-117) is deployed. Open: merging and promoting the pull requests.
+  - Phase 1 baseline done: `evals/fund_test/RESULTS.md`. Open: whether to fix chunk context and
+    re-run before phase 3.
+  - Google Cloud upgrade was still being verified on 2026-12-08 (trial ends 2026-12-10).
 
 ## Resolved
 

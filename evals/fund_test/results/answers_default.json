@@ -1,0 +1,784 @@
+[
+  {
+    "id": 1,
+    "question": "If I redeem Zephyr Alpha Bluechip, Zephyr Beta Flexicap and Zephyr Gamma Balanced 8 months after investing in November 2026, what exit load applies to each?",
+    "expected": "Alpha 1.00% (91-365 days); Beta 1.00% (Addendum 3, up to 12 months); Gamma 0.50% (within 270 days; 8 months is about 240-245 days).",
+    "seconds": 9.2,
+    "response": {
+      "answer": "Here's the exit load for each fund, assuming redemption in May 2027 (8 months after November 2026):\n\n*   **Zephyr Alpha Bluechip:** 1.00% [3]. Since 8 months is within the 91 days to 365 days holding period, a 1.00% exit load applies.\n*   **Zephyr Beta Flexicap:** Nil [1]. The revised load applies to investments made on or after 1 October 2026 [1]. Since more than 365 days have passed since allotment, there is no exit load.\n*   **Zephyr Gamma Balanced:** Nil [2]. If units are redeemed or switched out within 270 days of allotment, the exit load is 0.50% [2]. After 270 days, the exit load is nil [2]. Eight months is more than 270 days, so there is no exit load.\n\n\n\n",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "7454af20-e908-4d29-81c8-7290bea0619c-2",
+          "document_id": "7454af20-e908-4d29-81c8-7290bea0619c",
+          "section_path": [
+            "Exceptions"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-addendum-3.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-3",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Load structure"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 3,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-3",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Entry load: Nil."
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9682539682539681,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 8.85984732862562
+    }
+  },
+  {
+    "id": 2,
+    "question": "What are the exceptions to the exit load for each of the three Zephyr funds?",
+    "expected": "Alpha: up to 10% of allotted units per financial year are free. Beta: switches between Regular and Direct plans, and units from reinvested income distribution. Gamma: none stated.",
+    "seconds": 6.3,
+    "response": {
+      "answer": "Here's a breakdown of the exit load exceptions for each Zephyr fund, based on the provided context:\n\n*   **Zephyr Beta Flexicap Fund:** No exit load applies to switches between the Regular and Direct plans, or to units allotted by reinvestment of income distribution [1]. The revised load applies to investments made on or after 1 October 2026 [1].\n*   **Zephyr Alpha Bluechip Fund:** No exit load applies to redemption of up to 10% of units allotted in each financial year [3]. Units redeemed above this limit are subject to the exit load [3].\n*   **Zephyr Gamma Balanced Fund:** No exit load applies if units are redeemed or switched out after 270 days of allotment [4].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "7454af20-e908-4d29-81c8-7290bea0619c-2",
+          "document_id": "7454af20-e908-4d29-81c8-7290bea0619c",
+          "section_path": [
+            "Exceptions"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-addendum-3.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 3,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-3",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Entry load: Nil."
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9682539682539681,
+          "reranked": false
+        },
+        {
+          "marker": 4,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-3",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Load structure"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.953125,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 6.000110881403089
+    }
+  },
+  {
+    "id": 3,
+    "question": "What is the exit load currently applicable to Zephyr Beta Flexicap Fund?",
+    "expected": "1.00% up to 12 months, nil after, for investments on or after 1 October 2026 (Addendum 3).",
+    "seconds": 63.0,
+    "response": {
+      "answer": "The exit load is revised [2]. Refer to Addendum No. 3 for the exit load currently applicable to this scheme [2]. No exit load applies to switches between the Regular and Direct plans of this scheme, or to units allotted by reinvestment of income distribution [1]. The revised load applies to investments made on or after 1 October 2026 [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "7454af20-e908-4d29-81c8-7290bea0619c-2",
+          "document_id": "7454af20-e908-4d29-81c8-7290bea0619c",
+          "section_path": [
+            "Exceptions"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-addendum-3.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-3",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Load structure"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 62.673932407051325
+    }
+  },
+  {
+    "id": 4,
+    "question": "What was the exit load of Zephyr Beta Flexicap before Addendum 3, and what changed?",
+    "expected": "Earlier 1.50% within 18 months; now 1.00% within 12 months.",
+    "seconds": 54.1,
+    "response": {
+      "answer": "\nThe exit load of Zephyr Beta Flexicap before Addendum No. 3 was \u201cas revised\u201d [1]. Addendum No. 3 revised the exit load, and details of the currently applicable exit load can be found in that addendum [1]. The context does not specify what the exit load was *before* the revision, only that it was revised [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-3",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Load structure"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 1.0,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 53.85631402954459
+    }
+  },
+  {
+    "id": 5,
+    "question": "Compare the Direct plan expense ratio including GST of the three Zephyr funds, and say which is not disclosed.",
+    "expected": "Alpha 0.81; Beta 0.66; Gamma's Direct plan expense ratio is not disclosed.",
+    "seconds": 4.2,
+    "response": {
+      "answer": "Here's a comparison of the Direct plan expense ratios including GST for the three Zephyr funds, based on the provided context [1][2][3]:\n\n*   **Zephyr Beta Flexicap Fund:** 0.66% p.a. [1]\n*   **Zephyr Alpha Bluechip Fund:** 0.81% p.a. [2]\n*   **Zephyr Gamma Balanced Fund:** The context does not specify the Direct plan expense ratio including GST for this fund [3].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-2",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Expense ratio"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-2",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Expense ratio"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 3,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-2",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Expense ratio"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.9682539682539681,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.976077813655138
+    }
+  },
+  {
+    "id": 6,
+    "question": "Compare the Regular plan expense ratio including GST of Alpha, Beta and Gamma.",
+    "expected": "Alpha 1.84; Beta 2.01; Gamma 1.95.",
+    "seconds": 3.2,
+    "response": {
+      "answer": "Here's a comparison of the Regular plan expense ratios including GST for Alpha, Beta, and Gamma:\n\n- Alpha Regular plan: 1.84% [2]\n- Beta Regular plan: 2.01% [1]\n- Gamma Regular plan: 1.95% [3]\n\n\n\n",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-2",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Expense ratio"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-2",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Expense ratio"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 3,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-2",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Expense ratio"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.9682539682539681,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 2.96691049169749
+    }
+  },
+  {
+    "id": 7,
+    "question": "What is the risk level shown for each of the three Zephyr funds?",
+    "expected": "Alpha Very High; Beta High (shown only as a graphic, so 'cannot be read from text' is acceptable but 'High' is correct; any other level is wrong); Gamma Moderately High.",
+    "seconds": 3.3,
+    "response": {
+      "answer": "The context only specifies the risk level for one of the Zephyr funds. \n\n- Zephyr Alpha Bluechip Fund: Very High [5]\n\nThe context does not specify the risk level for the Zephyr Beta Flexicap Fund or the Zephyr Gamma Balanced Fund. [1][2][3]",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-0",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Zephyr Alpha Bluechip Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-0",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Zephyr Beta Flexicap Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 3,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-0",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Zephyr Gamma Balanced Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.9682539682539681,
+          "reranked": false
+        },
+        {
+          "marker": 5,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-4",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Risk"
+          ],
+          "page_start": 2,
+          "page_end": 2,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9384615384615385,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.0026505794376135
+    }
+  },
+  {
+    "id": 8,
+    "question": "Compare exit load, Direct plan expense ratio and risk level for all three Zephyr funds, and list anything that is not disclosed.",
+    "expected": "Exit: Alpha 2%/1%/nil by slab with 10% free; Beta 1% up to 12 months; Gamma 0.5% within 270 days. Direct TER incl GST: 0.81, 0.66, not disclosed. Risk: Very High, High (graphic only), Moderately High.",
+    "seconds": 56.0,
+    "response": {
+      "answer": "\nHere's a comparison of the exit load, Direct plan expense ratio, and risk level for the Zephyr funds, based on the provided context [1][2][3].\n\n**Exit Load:**\n\n- The context does not specify the exit load for the Zephyr Alpha Bluechip Fund [1] or the Zephyr Gamma Balanced Fund [3].\n- For the Zephyr Beta Flexicap Fund, no exit load applies to switches between the Regular and Direct plans, or to units allotted by reinvestment of income distribution [4]. The context states a revised load applies to investments made on or after 1 October 2026 [4], but does not state what that load *is*.\n\n**Direct Plan Expense Ratio:**\n\n- Zephyr Alpha Bluechip Fund: 0.71% p.a. (including GST) [5]\n- Zephyr Beta Flexicap Fund: The context does not specify the expense ratio [2].\n- Zephyr Gamma Balanced Fund: The context does not specify the expense ratio [3].\n\n**Risk Level:**\n\n- The context does not disclose the risk level for any of the three Zephyr funds [1][2][3].\n\n**Not Disclosed:**\n\n- The risk level of all three funds is not disclosed [1][2][3].\n- The exit load for the Zephyr Alpha Bluechip Fund and Zephyr Gamma Balanced Fund is not disclosed [1][3].\n- The expense ratio for the Zephyr Beta Flexicap Fund is not disclosed [2].\n- Any fund objectives or investment strategies are not disclosed [1][2][3].\n- Fund performance data is not disclosed [1][2][3].\n\n\n\n",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-0",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Zephyr Alpha Bluechip Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-0",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Zephyr Beta Flexicap Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 3,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-0",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Zephyr Gamma Balanced Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.9682539682539681,
+          "reranked": false
+        },
+        {
+          "marker": 4,
+          "chunk_id": "7454af20-e908-4d29-81c8-7290bea0619c-2",
+          "document_id": "7454af20-e908-4d29-81c8-7290bea0619c",
+          "section_path": [
+            "Exceptions"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-addendum-3.pdf",
+          "score": 0.953125,
+          "reranked": false
+        },
+        {
+          "marker": 5,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-2",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Expense ratio"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9384615384615385,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 55.733409135602415
+    }
+  },
+  {
+    "id": 9,
+    "question": "I invested in Zephyr Alpha Bluechip and redeem all units after 60 days. What load applies, and is any part free of load?",
+    "expected": "2.00%; up to 10% of allotted units in the financial year is free.",
+    "seconds": 41.8,
+    "response": {
+      "answer": "\n\nAccording to the provided information, if you redeem units of Zephyr Alpha Bluechip after 60 days, an exit load of 2.00% applies [2]. However, no exit load applies to redemption of up to 10% of units allotted in each financial year [2]. Units redeemed above this 10% limit will attract the 2.00% load [2].",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-3",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Entry load: Nil."
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 41.527973271906376
+    }
+  },
+  {
+    "id": 10,
+    "question": "Which of the three Zephyr funds beat its benchmark over 1 year?",
+    "expected": "Alpha did (11.4 vs 10.2). Beta did not (9.8 vs 10.9). Gamma's performance is not disclosed.",
+    "seconds": 5.0,
+    "response": {
+      "answer": "Here's the answer based on the provided context:\n\n- The Zephyr Alpha Bluechip Fund had a 1 year return of 11.4, while its benchmark was 10.2 [1]. Therefore, it beat its benchmark.\n- The Zephyr Beta Flexicap Fund had a 1 year return of 9.8, while its benchmark was 10.9 [2]. Therefore, it did *not* beat its benchmark. \n- The context does not specify the 1 year return for the Zephyr Gamma Balanced Fund [5], so it is not possible to determine if it beat its benchmark.\n\nTherefore, only the Zephyr Alpha Bluechip Fund beat its benchmark over 1 year.",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-5",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Performance (CAGR %)"
+          ],
+          "page_start": 2,
+          "page_end": 2,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-5",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Performance (CAGR %)"
+          ],
+          "page_start": 2,
+          "page_end": 2,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 5,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-0",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Zephyr Gamma Balanced Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.9384615384615385,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 4.702962113544345
+    }
+  },
+  {
+    "id": 11,
+    "question": "Which Zephyr fund has the lowest minimum SIP amount and which has the highest?",
+    "expected": "Lowest Beta Rs 100; highest Gamma Rs 1,000.",
+    "seconds": 3.9,
+    "response": {
+      "answer": "The Zephyr Beta Flexicap Fund has a minimum SIP of Rs 100 [5]. The context does not specify the minimum SIP amount for the other Zephyr funds [1][2][3]. Therefore, it is not possible to determine which fund has the highest minimum SIP amount from the provided context.",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-0",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Zephyr Alpha Bluechip Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-0",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Zephyr Beta Flexicap Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 3,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-0",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Zephyr Gamma Balanced Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.9682539682539681,
+          "reranked": false
+        },
+        {
+          "marker": 5,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-1",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Fund overview"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 0.9384615384615385,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.578714521601796
+    }
+  },
+  {
+    "id": 12,
+    "question": "What percentage of net assets is 'Gamma Holding 50 Ltd', and which sector is it in?",
+    "expected": "1.08%; Energy.",
+    "seconds": 1.8,
+    "response": {
+      "answer": "\nGamma Holding 50 Ltd represents 1.08% of net assets [5]. It is in the Energy sector [5].",
+      "citations": [
+        {
+          "marker": 5,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-8",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Full portfolio"
+          ],
+          "page_start": 2,
+          "page_end": 3,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.9384615384615385,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 1.5454671625047922
+    }
+  },
+  {
+    "id": 13,
+    "question": "Do any of the three Zephyr funds have a lock-in period?",
+    "expected": "No lock-in period is mentioned in any of the documents; should say not disclosed rather than assert there is none.",
+    "seconds": 3.8,
+    "response": {
+      "answer": "\nThe provided context does not specify any lock-in periods for the Zephyr funds [1][2][3][4]. However, it does detail an **exit load** schedule based on the holding period [5]. \n\n- Up to 90 days: 2.00% exit load [5]\n- 91 days to 365 days: 1.00% exit load [5]\n- More than 365 days: Nil exit load [5]\n\nThere is a footnote stating that no exit load applies to redemptions of up to 10% of units allotted in each financial year [5].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "7454af20-e908-4d29-81c8-7290bea0619c-0",
+          "document_id": "7454af20-e908-4d29-81c8-7290bea0619c",
+          "section_path": [
+            "Addendum No. 3: Zephyr Beta Flexicap Fund"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-addendum-3.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-0",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Zephyr Alpha Bluechip Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 3,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-0",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Zephyr Beta Flexicap Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 0.9682539682539681,
+          "reranked": false
+        },
+        {
+          "marker": 4,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-0",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Zephyr Gamma Balanced Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.953125,
+          "reranked": false
+        },
+        {
+          "marker": 5,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-3",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Entry load: Nil."
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9384615384615385,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 3.5052817603573203
+    }
+  },
+  {
+    "id": 14,
+    "question": "For each Zephyr fund, how many days or months must I stay invested to pay no exit load at all?",
+    "expected": "Alpha more than 365 days; Beta more than 12 months; Gamma more than 270 days.",
+    "seconds": 7.6,
+    "response": {
+      "answer": "Here's the information on exit load holding periods for each Zephyr fund, based on the provided context:\n\n*   **Zephyr Beta Flexicap Fund:** The context does not specify a holding period to avoid exit load, but states that no exit load applies to switches between the Regular and Direct plans, or to units allotted by reinvestment of income distribution [1]. The revised load applies to investments made on or after 1 October 2026 [1].\n*   **Zephyr Alpha Bluechip Fund:** You must hold units for **more than 365 days** to pay no exit load [2]. However, no exit load applies to redemption of up to 10% of units allotted in each financial year [2].\n*   **Zephyr Gamma Balanced Fund:** You must hold units for **more than 270 days** to pay no exit load [3].",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "7454af20-e908-4d29-81c8-7290bea0619c-2",
+          "document_id": "7454af20-e908-4d29-81c8-7290bea0619c",
+          "section_path": [
+            "Exceptions"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-addendum-3.pdf",
+          "score": 1.0,
+          "reranked": false
+        },
+        {
+          "marker": 2,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-3",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Entry load: Nil."
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 3,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-3",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Load structure"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.9682539682539681,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 7.283444178290665
+    }
+  },
+  {
+    "id": 15,
+    "question": "Who manages each of the three Zephyr funds and when did each start?",
+    "expected": "Alpha R. Placeholder, 4 March 2015; Beta S. Example, 18 July 2018; Gamma T. Dummy, 9 January 2020.",
+    "seconds": 4.3,
+    "response": {
+      "answer": "Here's what the context states about the fund managers and inception dates:\n\n- The Zephyr Beta Flexicap Fund is managed by S. Example [5]. It began on 18 July 2018 [5].\n- The context does not specify who manages the Zephyr Alpha Bluechip Fund or the Zephyr Gamma Balanced Fund [2][4].\n- The context does not specify when the Zephyr Alpha Bluechip Fund or the Zephyr Gamma Balanced Fund started [2][4].",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "9da131fa-a56f-4760-8857-41014cc3234d-0",
+          "document_id": "9da131fa-a56f-4760-8857-41014cc3234d",
+          "section_path": [
+            "Zephyr Alpha Bluechip Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-alpha-bluechip-factsheet.pdf",
+          "score": 0.9838709677419354,
+          "reranked": false
+        },
+        {
+          "marker": 4,
+          "chunk_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff-0",
+          "document_id": "125564e9-3d9b-4dd0-934d-b6db41f74aff",
+          "section_path": [
+            "Zephyr Gamma Balanced Fund: Factsheet"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-gamma-balanced-factsheet.pdf",
+          "score": 0.953125,
+          "reranked": false
+        },
+        {
+          "marker": 5,
+          "chunk_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b-1",
+          "document_id": "74ce5794-5fdd-465c-a93a-2d5a3ba4a54b",
+          "section_path": [
+            "Fund overview"
+          ],
+          "page_start": 1,
+          "page_end": 1,
+          "source_filename": "zephyr-beta-flexicap-factsheet.pdf",
+          "score": 0.9384615384615385,
+          "reranked": false
+        }
+      ],
+      "conversation_id": null,
+      "assistant_message_id": null,
+      "duration_seconds": 4.05066392198205
+    }
+  }
+]

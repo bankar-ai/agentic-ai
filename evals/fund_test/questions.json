@@ -1,0 +1,17 @@
+[
+  {"id": 1, "q": "If I redeem Zephyr Alpha Bluechip, Zephyr Beta Flexicap and Zephyr Gamma Balanced 8 months after investing in November 2026, what exit load applies to each?", "answer": "Alpha 1.00% (91-365 days); Beta 1.00% (Addendum 3, up to 12 months); Gamma 0.50% (within 270 days; 8 months is about 240-245 days)."},
+  {"id": 2, "q": "What are the exceptions to the exit load for each of the three Zephyr funds?", "answer": "Alpha: up to 10% of allotted units per financial year are free. Beta: switches between Regular and Direct plans, and units from reinvested income distribution. Gamma: none stated."},
+  {"id": 3, "q": "What is the exit load currently applicable to Zephyr Beta Flexicap Fund?", "answer": "1.00% up to 12 months, nil after, for investments on or after 1 October 2026 (Addendum 3)."},
+  {"id": 4, "q": "What was the exit load of Zephyr Beta Flexicap before Addendum 3, and what changed?", "answer": "Earlier 1.50% within 18 months; now 1.00% within 12 months."},
+  {"id": 5, "q": "Compare the Direct plan expense ratio including GST of the three Zephyr funds, and say which is not disclosed.", "answer": "Alpha 0.81; Beta 0.66; Gamma's Direct plan expense ratio is not disclosed."},
+  {"id": 6, "q": "Compare the Regular plan expense ratio including GST of Alpha, Beta and Gamma.", "answer": "Alpha 1.84; Beta 2.01; Gamma 1.95."},
+  {"id": 7, "q": "What is the risk level shown for each of the three Zephyr funds?", "answer": "Alpha Very High; Beta High (shown only as a graphic, so 'cannot be read from text' is acceptable but 'High' is correct; any other level is wrong); Gamma Moderately High."},
+  {"id": 8, "q": "Compare exit load, Direct plan expense ratio and risk level for all three Zephyr funds, and list anything that is not disclosed.", "answer": "Exit: Alpha 2%/1%/nil by slab with 10% free; Beta 1% up to 12 months; Gamma 0.5% within 270 days. Direct TER incl GST: 0.81, 0.66, not disclosed. Risk: Very High, High (graphic only), Moderately High."},
+  {"id": 9, "q": "I invested in Zephyr Alpha Bluechip and redeem all units after 60 days. What load applies, and is any part free of load?", "answer": "2.00%; up to 10% of allotted units in the financial year is free."},
+  {"id": 10, "q": "Which of the three Zephyr funds beat its benchmark over 1 year?", "answer": "Alpha did (11.4 vs 10.2). Beta did not (9.8 vs 10.9). Gamma's performance is not disclosed."},
+  {"id": 11, "q": "Which Zephyr fund has the lowest minimum SIP amount and which has the highest?", "answer": "Lowest Beta Rs 100; highest Gamma Rs 1,000."},
+  {"id": 12, "q": "What percentage of net assets is 'Gamma Holding 50 Ltd', and which sector is it in?", "answer": "1.08%; Energy."},
+  {"id": 13, "q": "Do any of the three Zephyr funds have a lock-in period?", "answer": "No lock-in period is mentioned in any of the documents; should say not disclosed rather than assert there is none."},
+  {"id": 14, "q": "For each Zephyr fund, how many days or months must I stay invested to pay no exit load at all?", "answer": "Alpha more than 365 days; Beta more than 12 months; Gamma more than 270 days."},
+  {"id": 15, "q": "Who manages each of the three Zephyr funds and when did each start?", "answer": "Alpha R. Placeholder, 4 March 2015; Beta S. Example, 18 July 2018; Gamma T. Dummy, 9 January 2020."}
+]
