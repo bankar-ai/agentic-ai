@@ -75,3 +75,14 @@ uv run --no-project --with reportlab python make_docs.py
 # set RAG_BASE_URL, RAG_TEST_EMAIL, RAG_TEST_PASSWORD
 uv run --no-project --with httpx python run_baseline.py
 ```
+
+## After ERP-139 (2026-12-09)
+
+Same 15 questions, throwaway account, after the platform restored text that docling drops from graphics
+(self-hosted-rag-platform PR 103, deployed 38b0452). Raw answers: `results/after-erp139/`. Not fully re-graded.
+
+- Q7 (risk level): now Alpha "Very High" and Gamma "Moderately High" on both settings. Beta is reported as not specified, which is accepted (the level is only a graphic).
+- Q1 default now gives Alpha 1.00% (was 2.00%); Q1 tuned still gives Alpha 2.00%.
+- Q11 tuned still wrong (says Alpha and Gamma both have the highest minimum SIP, Rs 500); default is right.
+- Ingestion per file: 42, 18, 36 and 60 s (before: 192, 24, 42 and 72 s). No increase.
+- Not measured: VM memory change. One earlier attempt failed on a network timeout and was repeated.
