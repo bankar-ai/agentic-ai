@@ -17,7 +17,7 @@ variables. Never commit secrets to Git. Set up the same Gitleaks pre-commit + CI
 `enterprise-rag-platform` uses (ADR-004 there) once this repo has real code and a remote.
 
 Real credential storage follows the same cross-project policy as every other repo in this
-portfolio: `D:\github-projects\credentials-policy.md`.
+portfolio: `D:\github-projects\workspace\credentials-policy.md`.
 
 ## Research Before Recommending
 
